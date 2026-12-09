@@ -70,7 +70,7 @@ class Application:
         #any input starting with "-" and not starting with "->" is considered a quick commands history request (no matter if valid or not, e.g. -a is invalid)
         def isQuickCommandRequested(userInput):
             userInput = userInput.strip(' ')
-            isQuickCmdHistInput = len(userInput) > 1 and userInput[0] == "-" and userInput[1] != ">"
+            isQuickCmdHistInput = len(userInput) > 1 and userInput[0] in ["-", "+"] and userInput[1] != ">"
             return isQuickCmdHistInput
         def isSwitchToMainContextRequired(appExecInfo):
             isSwitchRequired = True
